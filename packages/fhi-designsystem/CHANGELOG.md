@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.52.2](https://github.com/FHIDev/Fhi.Designsystem/compare/v0.52.1...v0.52.2) (2026-12-03)
+
+### 🛠️ Bug Fixes
+
+* prevented unintended inheritance ([e808e40](https://github.com/FHIDev/Fhi.Designsystem/commit/e808e40339cbb18a79b3fe88d28f38ff643d07ac))
+
 ## [0.52.1](https://github.com/FHIDev/Fhi.Designsystem/compare/v0.52.0...v0.52.1) (2026-11-26)
 
 ### 🛠️ Bug Fixes
