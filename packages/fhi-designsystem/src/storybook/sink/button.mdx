@@ -1,7 +1,6 @@
 import '../../components/fhi-button/fhi-button.component.ts';
 import '../../components/typography/fhi-headline/fhi-headline.component.ts';
 import '../../components/fhi-link/fhi-link.component.ts';
-import '../../components/fhi-grid/fhi-grid.component.ts';
 import '../../components/icons/fhi-icon-check.component.ts';
 import '../../components/icons/fhi-icon-arrow-right.component.ts';
 import '../../components/fhi-flex/fhi-flex.component.ts';
@@ -12,45 +11,65 @@ export default function Button() {
   const sizes = ['small', 'medium', 'large'];
 
   return (
-    <div style={{marginBottom: '30px'}}>
+    <div style={{ marginBottom: 'var(--fhi-spacing-400)' }}>
+      <style>{`
+        section {
+          margin-top: var(--fhi-spacing-300);
+        }
+
+        section > fhi-headline {
+          margin-bottom: var(--fhi-spacing-200);
+        }
+      `}</style>
       <fhi-headline level="2">Button</fhi-headline>
       <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-button--docs">Se dokumentasjon</fhi-link>
-      <fhi-grid columns="7" rows="6" gap="medium" >
-        <span style={{ gridRow: 'span 2' }} />
+      <section>
+      <fhi-headline level="3" size="small">Color og Variant</fhi-headline>
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(4, max-content)',
+        alignItems: 'baseline',
+        gap: 'var(--fhi-spacing-200) var(--fhi-spacing-200)',
+        marginTop: 'var(--fhi-spacing-200)',
+      }}>
+        <span />
         {colors.map(color => (
-          <div key={color} style={{ gridColumn: 'span 2' }}>{color}</div>
+          <div key={color} style={{ paddingInlineStart: 'calc(var(--fhi-spacing-200) + var(--fhi-spacing-050))' }}>{color}</div>
         ))}
-        {colors.flatMap(color => [
-          <div key={`${color}-normal`}>Normal</div>,
-          <div key={`${color}-disabled`}>Disabled</div>,
-        ])}
         {variants.flatMap(variant => [
           <div key={variant}>{variant}</div>,
-          ...colors.flatMap(color => [
-            <fhi-button key={`${variant}-${color}-normal`} type="button" color={color} variant={variant} style={{ justifySelf: 'start' }}>
+          ...colors.map(color => (
+            <fhi-button key={`${variant}-${color}-normal`} type="button" color={color} variant={variant} style={{
+              marginInlineStart: variant === 'text' ? 'var(--fhi-spacing-050)' : undefined,
+            }}>
               Handling
-            </fhi-button>,
-            <fhi-button key={`${variant}-${color}-disabled`} type="button" color={color} variant={variant} disabled style={{ justifySelf: 'start' }}>
-              Handling
-            </fhi-button>,
-          ]),
+            </fhi-button>
+          )),
         ])}
-      </fhi-grid>
-      <section style={{ marginTop: '24px' }}>
+      </div>
+      </section>
+      <section>
         <fhi-headline level="3" size="small">Sizes</fhi-headline>
-        <fhi-grid columns="3" rows="2" gap="medium" style={{ alignItems: 'center' }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, max-content)',
+          alignItems: 'baseline',
+          gap: 'var(--fhi-spacing-100) var(--fhi-spacing-200)',
+        }}>
           {sizes.map(size => (
-            <div key={size}>{size}</div>
+            <div key={size} style={{
+              justifySelf: 'center',
+            }}>{size}</div>
           ))}
           {sizes.map(size => (
             <fhi-button key={size} type="button" size={size}>
               Handling
             </fhi-button>
           ))}
-        </fhi-grid>
+        </div>
       </section>
-      <section style={{ marginTop: '24px' }}>
-        <fhi-headline level="3" size="small" style={{ marginBottom: '16px' }}>Icons</fhi-headline>
+      <section>
+        <fhi-headline level="3" size="small">Icons</fhi-headline>
         <fhi-flex gap="medium">
           <fhi-button type="button">
             Handling

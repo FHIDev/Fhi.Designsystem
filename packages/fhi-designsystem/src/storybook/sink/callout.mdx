@@ -1,52 +1,48 @@
 import '../../components/fhi-callout/fhi-callout.component.ts';
 import '../../components/typography/fhi-headline/fhi-headline.component.ts';
 import '../../components/fhi-link/fhi-link.component.ts';
-import '../../components/fhi-grid/fhi-grid.component.ts';
 
 export default function Callout() {
+  const colors = ['neutral', 'success', 'warning', 'danger'];
+  const variants = ['subtle', 'bordered'];
+
   return (
-    <>
+    <div style={{ marginBottom: 'var(--fhi-spacing-400)' }}>
+      <style>{`
+        section {
+          margin-top: var(--fhi-spacing-300);
+        }
+
+        section > fhi-headline {
+          margin-bottom: var(--fhi-spacing-200);
+        }
+      `}</style>
       <fhi-headline level="2">Callout</fhi-headline>
       <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-callout--docs">Se dokumentasjon</fhi-link>
-      <fhi-grid columns="12" rows="5" gap="medium" style={{ marginTop: '16px' }}>
-        <span style={{ gridColumn: 'span 2' }} />
-        <div style={{ gridColumn: 'span 5', verticalAlign: 'bottom' }}>subtle</div>
-        <div style={{ gridColumn: 'span 5' }}>bordered</div>
-
-        <div style={{ gridColumn: 'span 2' }}>neutral</div>
-        <fhi-callout color="neutral" variant="subtle" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-        <fhi-callout color="neutral" variant="bordered" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-
-        <div style={{ gridColumn: 'span 2' }}>success</div>
-        <fhi-callout color="success" variant="subtle" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-        <fhi-callout color="success" variant="bordered" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-
-        <div style={{ gridColumn: 'span 2' }}>warning</div>
-        <fhi-callout color="warning" variant="subtle" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-        <fhi-callout color="warning" variant="bordered" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-
-        <div style={{ gridColumn: 'span 2' }}>danger</div>
-
-        <fhi-callout color="danger" variant="subtle" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-        <fhi-callout color="danger" variant="bordered" style={{ gridColumn: 'span 5' }}>
-          Dette er en callout.
-        </fhi-callout>
-      </fhi-grid>
-    </>
+      <section>
+        <fhi-headline level="3" size="small">Color og Variant</fhi-headline>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'max-content repeat(2, minmax(0, 1fr))',
+          alignItems: 'baseline',
+          gap: 'var(--fhi-spacing-200) var(--fhi-spacing-200)',
+          marginTop: 'var(--fhi-spacing-200)',
+        }}>
+          <span />
+          {variants.map(variant => (
+            <div key={variant} >{variant}</div>
+          ))}
+          {colors.flatMap(color => [
+            <div key={color}>{color}</div>,
+            ...variants.map(variant => (
+              <fhi-callout key={`${variant}-${color}`} color={color} variant={variant}>
+                Dette er en callout.
+              </fhi-callout>
+            )),
+          ])}
+        </div>
+      </section>
+    </div>
   );
 }
 

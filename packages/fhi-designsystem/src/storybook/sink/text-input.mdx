@@ -1,0 +1,40 @@
+import '../../components/fhi-text-input/fhi-text-input.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+import '../../components/icons/fhi-icon-user.component.ts';
+
+export default function TextInput() {
+  return (
+    <div className="text-input-sink">
+      <style>{`
+        .text-input-sink {
+          margin-bottom: var(--fhi-spacing-400);
+        }
+
+        section {
+          margin-top: var(--fhi-spacing-300);
+        }
+
+        section > fhi-headline {
+          margin-bottom: var(--fhi-spacing-200);
+        }
+      `}</style>
+      <fhi-headline level="2">Text Input</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-text-input--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="3" size="small">Ikoner og status</fhi-headline>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'start', gap: 'var(--fhi-spacing-200)' }}>
+          <fhi-text-input label="Brukernavn" placeholder="Skriv inn brukernavn">
+            <fhi-icon-user slot="start"></fhi-icon-user>
+          </fhi-text-input>
+          <fhi-text-input label="Brukernavn" status="error" message="Oppgi et brukernavn." placeholder="Skriv inn brukernavn">
+            <fhi-icon-user slot="start"></fhi-icon-user>
+          </fhi-text-input>
+          <fhi-text-input label="Brukernavn" readonly value="Ola Nordmann">
+            <fhi-icon-user slot="start"></fhi-icon-user>
+          </fhi-text-input>
+        </div>
+      </section>
+    </div>
+  );
+}
