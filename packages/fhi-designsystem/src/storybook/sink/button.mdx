@@ -8,20 +8,12 @@ import '../../components/fhi-flex/fhi-flex.component.ts';
 export default function Button() {
   const colors = ['accent', 'neutral', 'danger'];
   const variants = ['strong', 'subtle', 'outlined', 'text'];
-  const sizes = ['small', 'medium', 'large'];
+  const sizes = ['large', 'medium', 'small'];
 
   return (
-    <div style={{ marginBottom: 'var(--fhi-spacing-400)' }}>
-      <style>{`
-        section {
-          margin-top: var(--fhi-spacing-300);
-        }
-
-        section > fhi-headline {
-          margin-bottom: var(--fhi-spacing-200);
-        }
-      `}</style>
-      <fhi-headline level="2">Button</fhi-headline>
+    <div style={{ paddingBlock: 'var(--fhi-spacing-400)' }}>
+      
+      <fhi-headline level="2" size="large" >Button</fhi-headline>
       <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-button--docs">Se dokumentasjon</fhi-link>
       <section>
       <fhi-headline level="3" size="small">Color og Variant</fhi-headline>
@@ -29,20 +21,20 @@ export default function Button() {
         display: 'grid',
         gridTemplateColumns: 'repeat(4, max-content)',
         alignItems: 'baseline',
-        gap: 'var(--fhi-spacing-200) var(--fhi-spacing-200)',
+        gap: 'var(--fhi-spacing-200) var(--fhi-spacing-300)',
         marginTop: 'var(--fhi-spacing-200)',
       }}>
         <span />
         {colors.map(color => (
-          <div key={color} style={{ paddingInlineStart: 'calc(var(--fhi-spacing-200) + var(--fhi-spacing-050))' }}>{color}</div>
+          <fhi-body size="small" key={color} style={{textAlign: 'center', color: `var(--fhi-color-neutral-text-subtle)`, textTransform: 'capitalize'}}>{color}</fhi-body>
         ))}
         {variants.flatMap(variant => [
-          <div key={variant}>{variant}</div>,
+          <fhi-body size="small" key={variant} style={{alignSelf: 'center', color: `var(--fhi-color-neutral-text-subtle)`, textTransform: 'capitalize' }}>{variant}</fhi-body>,
           ...colors.map(color => (
             <fhi-button key={`${variant}-${color}-normal`} type="button" color={color} variant={variant} style={{
-              marginInlineStart: variant === 'text' ? 'var(--fhi-spacing-050)' : undefined,
+              marginInlineStart: variant === 'text' ? 'var(--fhi-spacing-050)' : undefined, 
             }}>
-              Handling
+              Neste
             </fhi-button>
           )),
         ])}
@@ -57,13 +49,13 @@ export default function Button() {
           gap: 'var(--fhi-spacing-100) var(--fhi-spacing-200)',
         }}>
           {sizes.map(size => (
-            <div key={size} style={{
+            <fhi-body size="small" key={size} style={{textAlign: 'center', color: `var(--fhi-color-neutral-text-subtle)`, textTransform: 'capitalize',
               justifySelf: 'center',
-            }}>{size}</div>
+            }}>{size}</fhi-body>
           ))}
           {sizes.map(size => (
             <fhi-button key={size} type="button" size={size}>
-              Handling
+              Neste
             </fhi-button>
           ))}
         </div>
@@ -72,17 +64,17 @@ export default function Button() {
         <fhi-headline level="3" size="small">Icons</fhi-headline>
         <fhi-flex gap="medium">
           <fhi-button type="button">
-            Handling
+            Neste
           </fhi-button>
           <fhi-button type="button">
             <fhi-icon-check></fhi-icon-check>
-            Handling
+            Godkjenn
           </fhi-button>
           <fhi-button type="button">
-            Handling
+            Gå videre
             <fhi-icon-arrow-right></fhi-icon-arrow-right>
           </fhi-button>
-          <fhi-button type="button">
+          <fhi-button type="button" aria-label="Godkjenn">
             <fhi-icon-check></fhi-icon-check>
           </fhi-button>
         </fhi-flex>

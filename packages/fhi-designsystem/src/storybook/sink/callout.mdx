@@ -1,13 +1,14 @@
 import '../../components/fhi-callout/fhi-callout.component.ts';
 import '../../components/typography/fhi-headline/fhi-headline.component.ts';
 import '../../components/fhi-link/fhi-link.component.ts';
+import '../../components/icons/fhi-icon-circle-info.component.ts';
 
 export default function Callout() {
   const colors = ['neutral', 'success', 'warning', 'danger'];
   const variants = ['subtle', 'bordered'];
 
   return (
-    <div style={{ marginBottom: 'var(--fhi-spacing-400)' }}>
+    <div style={{ paddingBlock: 'var(--fhi-spacing-400)' }}>
       <style>{`
         section {
           margin-top: var(--fhi-spacing-300);
@@ -35,8 +36,9 @@ export default function Callout() {
           {colors.flatMap(color => [
             <div key={color}>{color}</div>,
             ...variants.map(variant => (
-              <fhi-callout key={`${variant}-${color}`} color={color} variant={variant}>
-                Dette er en callout.
+              <fhi-callout key={`${variant}-${color}`} color={color} variant={variant} heading="Oppdatering tilgjengelig">
+              <fhi-icon-circle-info slot="icon"></fhi-icon-circle-info>
+                Vennligst oppdater til den nyeste versjonen.
               </fhi-callout>
             )),
           ])}

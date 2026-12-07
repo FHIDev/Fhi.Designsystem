@@ -4,9 +4,27 @@ import ButtonPage from './button.mdx';
 import TextInputPage from './text-input.mdx';
 
 <Meta title="Kitchen Sink" />
-<ButtonPage />
+
+<ButtonPage/>
 <CalloutPage />
 
-<fhi-headline level="2">Form Assosiated komponenter</fhi-headline>
+<fhi-headline level="2" style={{marginBottom: 'var(--fhi-spacing-200)'}}>Skjemakomponenter</fhi-headline>
 
 <TextInputPage />
+
+<style>{`
+  body {
+    color: var(--fhi-color-neutral-text-default)
+  }
+`}</style>
+
+<style>{`
+        section {
+          margin-block: var(--fhi-spacing-400);
+          margin-top: var(--fhi-spacing-400);
+        }
+
+        section > fhi-headline {
+          margin-bottom: var(--fhi-spacing-300);
+        }
+      `}</style>
