@@ -160,7 +160,7 @@ export const Readonly: Story = {
   args: {
     label: 'Navn',
     value: 'Ola Nordmann',
-    helpText: 'Hentet fra Folkerigisteret',
+    helpText: 'Hentet fra Folkeregisteret',
     readonly: true,
   },
 };
@@ -182,9 +182,8 @@ export const WithLabelMessageValueError: Story = {
   name: 'Error',
   args: {
     label: 'E-postadresse',
-    helpText: 'Eks: designsystemet@fhi.no',
-    message:
-      'Ufullstendig adresse, sjekk at krøllalfa (@) og domene er med og riktig skrevet',
+    helpText: 'F.eks. designsystemet@fhi.no',
+    message: 'Ufullstendig adresse. Sjekk at krøllalfa (@) og domene er med.',
     value: 'designsystemet.fhi.no',
     status: 'error',
   },

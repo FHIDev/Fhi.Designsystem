@@ -23,7 +23,7 @@ Designsystemet tilbyr 5 komponenter for tekst:
 
 `level` er en attributt på overskriftskomponentene (Display, Headline og Title). Den bestemmer overskriftsnivået på elementet (f.eks.`level="3"` gir `<h3>`). Gyldige verdier er hele tall mellom 1 og 6 som korresponderer med `<h1>` til `<h6>`. 
 
-Du bruker `level` for å lage et semantisk hierarki på siden. Det skal bare være én `<h1>` per side, men det kan være flere av de andre nivåene. Det er viktig at nivåene følger en logisk rekkefølge. Det vil si, ikke hopp over level, begynn med `<h1>` fulgt av `<h2>` osv. 
+Du bruker `level` for å lage et semantisk hierarki på siden. Det skal bare være én `<h1>` per side, men det kan være flere av de andre nivåene. Det er viktig at nivåene følger en logisk rekkefølge. Det vil si, ikke hopp over nivåer, begynn med `<h1>` fulgt av `<h2>` osv. 
 
 Størrelsene på `<h1>`-`<h6>` kan variere fra løsning til løsning. For eksempel kan åpne sider rettet mot offentligheten både ha nytte og mulighet til større kontrast mellom overskriftene, mens interne admin-arbeidsflater har mange nivåer i mer kompakte omgivelser. Dette kan også variere internt i en løsning. 
 
@@ -31,7 +31,7 @@ Du må selv definere - for din løsning - faste regler for størrelser basert p�
 
 ### Color 
 
-`color` setter [Color CSS-attributtet](https://developer.mozilla.org/en-US/docs/Web/CSS/color) til elementet og støtter dermed de samme fargeverdiene. Standardverdien er `var(--fhi-color-neutral-text-default)`.   
+`color` setter [Color CSS-attributtet](https://developer.mozilla.org/en-US/docs/Web/CSS/color) til elementet og støtter dermed de samme fargeverdiene. Standardverdien er `currentcolor`.   
 
 ## Body
 
@@ -56,7 +56,7 @@ Våre største, mest iøynefallende tekststiler. De passer godt til forsider, la
 
 ## Headline
 
-Typiske mellomstore, overskrifter for seksjoner, artikler, kort og slikt.
+Typiske mellomstore overskrifter for seksjoner, artikler, kort og slikt.
 
 <Canvas of={FhiHeadlineStories.Preview}/>
 <Controls of={FhiHeadlineStories.Preview}/>
