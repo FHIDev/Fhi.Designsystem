@@ -100,8 +100,8 @@ export const Color: Story = {
     </fhi-callout>
 
     <fhi-callout color="success" heading="Success">
-      For å melde at noe var en suksess, for eksempel en bekreftelse at en
-      oppgave er fullført som forventet
+      For å melde at noe var en suksess, for eksempel for å bekrefte at oppgaven
+      ble ferdig som forventet
     </fhi-callout>
 
     <fhi-callout color="warning" heading="Warning">
@@ -121,11 +121,11 @@ export const Variant: Story = {
   args: {},
   render: () => html`
     <fhi-callout color="success" heading="Subtle (default)">
-      Standardvarianten og fungerer på de fleste flater.
+      Standardvarianten som fungerer på de fleste flater
     </fhi-callout>
 
     <fhi-callout color="success" heading="Bordered" variant="bordered">
-      En subtil kant som kan bidra til å få komponenten (og dens
+      Med en subtil kant som kan bidra til å få komponenten (og dens
       fargeassosiasjon) til å stå ut mer
     </fhi-callout>
   `,
@@ -142,8 +142,8 @@ export const Icon: Story = {
 
     <fhi-callout color="neutral" heading="En ny oppdatering er tilgjengelig">
       <fhi-icon-circle-info slot="icon"></fhi-icon-circle-info>
-      Vennligst oppdater til den nyeste versjonen for å få tilgang til de nyeste
-      funksjonene og forbedringene.
+      Oppdatér til den nyeste versjonen for å få tilgang til alle funksjoner og
+      forbedringer
     </fhi-callout>
   `,
 };
