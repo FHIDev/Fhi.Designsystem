@@ -333,6 +333,7 @@ export class FhiTimeInput extends LitElement {
         top: 50%;
         transform: translateY(-50%);
         color: var(--fhi-color-neutral-text-subtle);
+        border-radius: var(--fhi-border-radius-050);
 
         &:focus {
           outline: solid var(--fhi-color-accent-border-default);
