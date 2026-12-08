@@ -1,0 +1,51 @@
+import '../../components/segmented-control/fhi-segmented-control/fhi-segmented-control.component.ts';
+import '../../components/segmented-control/fhi-segmented-control-item/fhi-segmented-control-item.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/typography/fhi-body/fhi-body.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+import '../../components/icons/fhi-icon-sheet.component.ts';
+import '../../components/icons/fhi-icon-chart-line.component.ts';
+
+export default function SegmentedControl() {
+  const variants = ['strong', 'subtle'];
+  const examples = [
+    { title: 'Variant', icons: false },
+    { title: 'Icons', icons: true },
+  ];
+
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Segmented Control</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-segmented-control--docs">Se dokumentasjon</fhi-link>
+      {examples.map(({ title, icons }) => (
+        <section key={title}>
+          <fhi-headline level="4" size="small">{title}</fhi-headline>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, max-content)',
+            gap: 'var(--fhi-spacing-200)',
+            alignItems: 'center',
+          }}>
+            <span />
+            {variants.map(variant => (
+              <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" key={variant} style={{ textAlign: 'center', textTransform: 'capitalize' }}>{variant}</fhi-body>
+            ))}
+            <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" style={{ alignSelf: 'center' }}>Visning</fhi-body>
+            {variants.map(variant => (
+              <fhi-segmented-control key={variant} variant={variant} value="table" aria-label="Visning">
+                <fhi-segmented-control-item value="table">
+                  {icons && <fhi-icon-sheet slot="icon"></fhi-icon-sheet>}
+                  Tabell
+                </fhi-segmented-control-item>
+                <fhi-segmented-control-item value="chart">
+                  {icons && <fhi-icon-chart-line slot="icon"></fhi-icon-chart-line>}
+                  Graf
+                </fhi-segmented-control-item>
+              </fhi-segmented-control>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

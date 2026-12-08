@@ -9,16 +9,7 @@ export default function Callout() {
 
   return (
     <div style={{ paddingBlock: 'var(--fhi-spacing-400)' }}>
-      <style>{`
-        section {
-          margin-top: var(--fhi-spacing-300);
-        }
-
-        section > fhi-headline {
-          margin-bottom: var(--fhi-spacing-200);
-        }
-      `}</style>
-      <fhi-headline level="2">Callout</fhi-headline>
+      <fhi-headline level="3" size="large">Callout</fhi-headline>
       <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-callout--docs">Se dokumentasjon</fhi-link>
       <section>
         <fhi-headline level="3" size="small">Color og Variant</fhi-headline>
@@ -26,15 +17,15 @@ export default function Callout() {
           display: 'grid',
           gridTemplateColumns: 'max-content repeat(2, minmax(0, 1fr))',
           alignItems: 'baseline',
-          gap: 'var(--fhi-spacing-200) var(--fhi-spacing-200)',
+          gap: 'var(--fhi-spacing-200) var(--fhi-spacing-300)',
           marginTop: 'var(--fhi-spacing-200)',
         }}>
           <span />
           {variants.map(variant => (
-            <div key={variant} >{variant}</div>
+            <fhi-body size="small" style={{textAlign: 'center', color: `var(--fhi-color-neutral-text-subtle)`, textTransform: 'capitalize'}} key={variant} >{variant}</fhi-body>
           ))}
           {colors.flatMap(color => [
-            <div key={color}>{color}</div>,
+            <fhi-body size="small" style={{alignSelf: 'center', color: `var(--fhi-color-neutral-text-subtle)`, textTransform: 'capitalize'}} key={color}>{color}</fhi-body>,
             ...variants.map(variant => (
               <fhi-callout key={`${variant}-${color}`} color={color} variant={variant} heading="Oppdatering tilgjengelig">
               <fhi-icon-circle-info slot="icon"></fhi-icon-circle-info>

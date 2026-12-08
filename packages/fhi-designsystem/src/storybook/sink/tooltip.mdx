@@ -1,0 +1,59 @@
+import '../../components/fhi-tooltip/fhi-tooltip.component.ts';
+import '../../components/fhi-button/fhi-button.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/typography/fhi-body/fhi-body.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+
+export default function Tooltip() {
+  const sides = ['top', 'bottom', 'left', 'right'];
+  const alignments = ['center', 'start', 'end'];
+  const triggers = ['hover', 'click'];
+  const message = 'Last ned rapporten som PDF.';
+
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Tooltip</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-tooltip--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Placement</fhi-headline>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, max-content)',
+          gap: 'var(--fhi-spacing-200)',
+          alignItems: 'center',
+        }}>
+          <span />
+          {alignments.map(alignment => (
+            <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" key={alignment} style={{ textAlign: 'center', textTransform: 'capitalize' }}>{alignment}</fhi-body>
+          ))}
+          {sides.flatMap(side => [
+            <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" key={side} style={{ alignSelf: 'center', textTransform: 'capitalize' }}>{side}</fhi-body>,
+            ...alignments.map(alignment => (
+              <fhi-tooltip key={`${side}-${alignment}`} message={message} placement={alignment === 'center' ? side : `${side}-${alignment}`}>
+                <fhi-button type="button" size="small" variant="outlined">Last ned</fhi-button>
+              </fhi-tooltip>
+            )),
+          ])}
+        </div>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Trigger</fhi-headline>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(2, max-content)',
+          gap: 'var(--fhi-spacing-200)',
+          alignItems: 'center',
+        }}>
+          {triggers.map(trigger => (
+            <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" key={trigger} style={{ textAlign: 'center', textTransform: 'capitalize' }}>{trigger}</fhi-body>
+          ))}
+          {triggers.map(trigger => (
+            <fhi-tooltip key={trigger} message={message} trigger={trigger}>
+              <fhi-button type="button" size="small" variant="outlined">Last ned</fhi-button>
+            </fhi-tooltip>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

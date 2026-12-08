@@ -1,0 +1,37 @@
+import { useState } from 'react';
+import '../../components/fhi-chip/fhi-chip.component.ts';
+import '../../components/fhi-button/fhi-button.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/typography/fhi-body/fhi-body.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+import '../../components/fhi-flex/fhi-flex.component.ts';
+
+export default function Chip() {
+  const defaultChips = ['Influensa', 'Koronavirus', 'Meslinger'];
+  const [chips, setChips] = useState(defaultChips);
+
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Chip</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-chip--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Valgte filtre</fhi-headline>
+        <fhi-flex direction="column" gap="medium">
+          <fhi-flex gap="small" wrap>
+            {chips.map(chip => (
+              <fhi-chip key={chip} aria-label={`Fjern ${chip}`} onClick={() => setChips(current => current.filter(value => value !== chip))}>
+                {chip}
+              </fhi-chip>
+            ))}
+          </fhi-flex>
+          <fhi-body size="small" aria-live="polite">
+            {chips.length === 0 ? 'Ingen filtre valgt.' : `${chips.length} filtre valgt.`}
+          </fhi-body>
+          <fhi-button type="button" color="neutral" size="small" onClick={() => setChips(defaultChips)}>
+            Tilbakestill filtre
+          </fhi-button>
+        </fhi-flex>
+      </section>
+    </div>
+  );
+}
