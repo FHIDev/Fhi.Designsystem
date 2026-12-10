@@ -268,12 +268,14 @@ export class FhiTimeInput extends LitElement {
       -webkit-font-smoothing: antialiased;
 
       color: var(--fhi-color-neutral-text-default);
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
       label {
         padding: 0 0 var(--fhi-spacing-050) 0;
         &:has(+ #help-text) {
           padding-bottom: 0;
         }
+        width: fit-content;
       }
 
       input {
@@ -389,7 +391,7 @@ export class FhiTimeInput extends LitElement {
         }
 
         input {
-          min-width: 5.9375rem;
+          min-width: 6rem;
           padding-right: var(--fhi-spacing-050);
         }
       }

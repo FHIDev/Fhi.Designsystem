@@ -99,7 +99,6 @@ export const Preview: Story = {
   tags: ['!dev'],
   args: {
     label: 'Tid',
-    helpText: 'Skrives i formatet tt:mm. For eksempel 04:56',
   },
 };
 
