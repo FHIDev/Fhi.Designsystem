@@ -22,16 +22,13 @@ export default function SegmentedControl() {
           <fhi-headline level="4" size="small">{title}</fhi-headline>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(3, max-content)',
+            gridTemplateColumns: 'repeat(2, max-content)',
             gap: 'var(--fhi-spacing-200)',
             alignItems: 'center',
           }}>
-            <span />
             {variants.map(variant => (
               <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" key={variant} style={{ textAlign: 'center', textTransform: 'capitalize' }}>{variant}</fhi-body>
-            ))}
-            <fhi-body size="small" color="var(--fhi-color-neutral-text-subtle)" style={{ alignSelf: 'center' }}>Visning</fhi-body>
-            {variants.map(variant => (
+            ))} {variants.map(variant => (
               <fhi-segmented-control key={variant} variant={variant} value="table" aria-label="Visning">
                 <fhi-segmented-control-item value="table">
                   {icons && <fhi-icon-sheet slot="icon"></fhi-icon-sheet>}

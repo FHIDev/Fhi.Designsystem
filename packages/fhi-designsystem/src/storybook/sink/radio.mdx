@@ -1,0 +1,38 @@
+import '../../components/fhi-radio/fhi-radio.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+
+export default function Radio() {
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Radio</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-radio--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Label</fhi-headline>
+        <fhi-radio label="Bokmål" name="sink-radio-label" value="nb"></fhi-radio>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Valgt</fhi-headline>
+        <fhi-radio label="Bokmål" name="sink-radio-checked" value="nb" checked></fhi-radio>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Hjelpetekst</fhi-headline>
+        <fhi-radio label="Bokmål" name="sink-radio-help" value="nb" help-text="Du mottar informasjon på bokmål"></fhi-radio>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Feil</fhi-headline>
+        <div role="radiogroup" aria-label="Målform" aria-invalid="true">
+          <fhi-radio label="Bokmål" name="sink-radio-error" value="nb" status="error" help-text="Velg en målform for å fortsette"></fhi-radio>
+          <fhi-radio label="Nynorsk" name="sink-radio-error" value="nn" status="error"></fhi-radio>
+        </div>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Gruppe</fhi-headline>
+        <div role="radiogroup" aria-label="Målform">
+          <fhi-radio label="Bokmål" name="sink-radio-language" value="nb" checked></fhi-radio>
+          <fhi-radio label="Nynorsk" name="sink-radio-language" value="nn"></fhi-radio>
+        </div>
+      </section>
+    </div>
+  );
+}

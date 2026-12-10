@@ -1,0 +1,36 @@
+import '../../components/fhi-text-area/fhi-text-area.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+
+export default function TextArea() {
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Text Area</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-text-area--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Label</fhi-headline>
+        <fhi-text-area label="Kommentar"></fhi-text-area>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Plassholder</fhi-headline>
+        <fhi-text-area label="Kommentar" placeholder="Skriv inn en kommentar"></fhi-text-area>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Hjelpetekst og melding</fhi-headline>
+        <fhi-text-area label="Kommentar" help-text="Beskriv hva henvendelsen gjelder" message="Ikke oppgi sensitive personopplysninger."></fhi-text-area>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Feil</fhi-headline>
+        <fhi-text-area label="Kommentar" status="error" message="Skriv inn en kommentar."></fhi-text-area>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Skrivebeskyttet</fhi-headline>
+        <fhi-text-area label="Kommentar" readonly value="Jeg trenger hjelp til å finne riktig skjema."></fhi-text-area>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Antall tekstlinjer</fhi-headline>
+        <fhi-text-area label="Kommentar" rows="5" placeholder="Skriv inn en kommentar"></fhi-text-area>
+      </section>
+    </div>
+  );
+}

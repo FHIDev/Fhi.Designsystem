@@ -1,0 +1,32 @@
+import '../../components/fhi-date-input/fhi-date-input.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+
+export default function DateInput() {
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Date Input</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-date-input--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Label</fhi-headline>
+        <fhi-date-input label="Møtedato"></fhi-date-input>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Hjelpetekst og melding</fhi-headline>
+        <fhi-date-input label="Møtedato" help-text="Velg ønsket dato for møtet" message="Tidspunkt avtales senere."></fhi-date-input>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Feil</fhi-headline>
+        <fhi-date-input label="Møtedato" status="error" message="Oppgi en møtedato."></fhi-date-input>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Skrivebeskyttet</fhi-headline>
+        <fhi-date-input label="Møtedato" readonly value="2026-12-15"></fhi-date-input>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Datointervall</fhi-headline>
+        <fhi-date-input label="Møtedato" help-text="Velg en dato mellom 1. og 31. desember 2026" min="2026-12-01" max="2026-12-31"></fhi-date-input>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,28 @@
+import '../../components/fhi-checkbox/fhi-checkbox.component.ts';
+import '../../components/typography/fhi-headline/fhi-headline.component.ts';
+import '../../components/fhi-link/fhi-link.component.ts';
+
+export default function Checkbox() {
+  return (
+    <div>
+      <fhi-headline level="3" size="large">Checkbox</fhi-headline>
+      <fhi-link href="https://designsystem.fhi.no/?path=/docs/komponenter-checkbox--docs">Se dokumentasjon</fhi-link>
+      <section>
+        <fhi-headline level="4" size="small">Label</fhi-headline>
+        <fhi-checkbox label="Jeg ønsker nyhetsbrev"></fhi-checkbox>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Valgt</fhi-headline>
+        <fhi-checkbox label="Jeg ønsker nyhetsbrev" checked></fhi-checkbox>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Hjelpetekst</fhi-headline>
+        <fhi-checkbox label="Jeg ønsker nyhetsbrev" help-text="Du mottar nyheter fra Folkehelseinstituttet på e-post"></fhi-checkbox>
+      </section>
+      <section>
+        <fhi-headline level="4" size="small">Feil</fhi-headline>
+        <fhi-checkbox label="Jeg godtar vilkårene" status="error" help-text="Du må godta vilkårene for å fortsette"></fhi-checkbox>
+      </section>
+    </div>
+  );
+}

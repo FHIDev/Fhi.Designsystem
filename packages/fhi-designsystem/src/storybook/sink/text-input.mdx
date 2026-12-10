@@ -12,13 +12,15 @@ export default function TextInput() {
       <section>
         <fhi-headline level="3" size="small">Ikoner og status</fhi-headline>
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'start', gap: 'var(--fhi-spacing-200)' }}>
-          <fhi-text-input label="Brukernavn" placeholder="Skriv inn brukernavn">
+           <fhi-text-input label="Navn" placeholder="Skriv inn navn">
+          </fhi-text-input>
+          <fhi-text-input label="Navn" placeholder="Skriv inn navn" help-text="Skriv inn ditt fulle navn">
             <fhi-icon-user slot="start"></fhi-icon-user>
           </fhi-text-input>
-          <fhi-text-input label="Brukernavn" status="error" message="Oppgi et brukernavn." placeholder="Skriv inn brukernavn">
+          <fhi-text-input label="Navn" status="error" message="Oppgi et navn." placeholder="Skriv inn navn">
             <fhi-icon-user slot="start"></fhi-icon-user>
           </fhi-text-input>
-          <fhi-text-input label="Brukernavn" readonly value="Ola Nordmann">
+          <fhi-text-input label="Navn" readonly value="Ola Nordmann">
             <fhi-icon-user slot="start"></fhi-icon-user>
           </fhi-text-input>
         </div>
