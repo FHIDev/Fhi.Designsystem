@@ -236,6 +236,7 @@ export class FhiTextInput extends LitElement {
       flex-direction: column;
       font-family: var(--fhi-font-family-default);
       -webkit-font-smoothing: antialiased;
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
       --fhi-text-input-placeholder-color: var(--fhi-color-neutral-base-default);
 
@@ -246,6 +247,7 @@ export class FhiTextInput extends LitElement {
         letter-spacing: var(--fhi-typography-label-small-letter-spacing);
         color: var(--fhi-color-neutral-text-default);
         padding: 0 0 var(--fhi-spacing-050) 0;
+        width: fit-content;
       }
 
       label:has(+ p) {
