@@ -203,10 +203,11 @@ export class FhiTextArea extends LitElement {
 
   static styles = css`
     :host {
-      display: inline-flex;
+      display: flex;
       flex-direction: column;
       font-family: var(--fhi-font-family-default);
       -webkit-font-smoothing: antialiased;
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
       .textarea-container {
         overflow: hidden;
@@ -265,6 +266,7 @@ export class FhiTextArea extends LitElement {
       label {
         color: var(--fhi-color-neutral-text-default);
         padding: 0 0 var(--fhi-spacing-050) 0;
+        width: fit-content;
       }
 
       .help-text {

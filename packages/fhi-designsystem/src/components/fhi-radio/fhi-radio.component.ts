@@ -311,6 +311,7 @@ export class FhiRadio extends LitElement {
       grid-template-columns: auto auto;
       color: var(--fhi-radio-color);
       padding-left: 0.125rem;
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
       .radio-wrapper {
         display: flex;
@@ -325,6 +326,7 @@ export class FhiRadio extends LitElement {
         font-weight: var(--fhi-typography-body-medium-font-weight);
         line-height: var(--fhi-typography-body-medium-line-height);
         letter-spacing: var(--fhi-typography-body-medium-letter-spacing);
+        width: fit-content;
       }
 
       label,
