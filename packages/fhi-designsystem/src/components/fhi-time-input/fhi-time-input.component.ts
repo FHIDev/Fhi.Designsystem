@@ -384,7 +384,7 @@ export class FhiTimeInput extends LitElement {
       }
     }
 
-    @-moz-document url-prefix() {
+    @supports (-moz-appearance: none) {
       :host {
         .time-icon {
           display: none;
