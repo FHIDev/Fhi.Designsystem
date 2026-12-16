@@ -20,31 +20,32 @@ Time Input er basert på HTML-elementet `input` med typen `time`. Dette betyr at
 <Canvas of={FhiTimeInputStories.Preview} />
 <Controls of={FhiTimeInputStories.Preview} />
 
-### Status
+## Status
 
-#### `error`
+### `error`
 Uttrykker at noe mangler eller er skrevet feil.
 
 <Canvas of={FhiTimeInputStories.Error} />
 
-### Form Controls
+## Form Controls
 
-#### `readonly`
+### `readonly`
 
 Gjør at feltet ikke kan endres. Feltet vil fortsatt kunne fokuseres og vil automatisk bli inkludert i FormData.
 
 <Canvas of={FhiTimeInputStories.Readonly} />
 
-#### `disabled`
+### `disabled`
 
 Gjør at feltet ikke kan endres, fokuseres eller automatisk inkluderes i FormData. Unngås hvis man kan.
 
 <Canvas of={FhiTimeInputStories.Disabled} />
 
-### Forskjeller mellom nettlesere
+## Forskjeller mellom nettlesere
 
-- **Chrome og Edge:** Klokkeikonet er en knapp som åpner nettleserens tidsvelger. Knappen kan nås med tastatur og aktiveres med `Enter` eller `Mellomrom`.
-- **Safari:** Safari på desktop har ingen tidsvelger. Klokkeikonet vises, men er kun dekorativt og kan ikke fokuseres. På iOS åpnes systemets tidsvelger når brukeren trykker i feltet.
-- **Firefox:** firefox har eget klokkeikon som åpner tidsvelger.
+- **Chrome, Edge og Firefox** har vindu med tidsvelger som åpnes ved å trykke på ikonet. Dette er også nås med tastatur og aktiveres med `Enter` eller `Mellomrom`.
+- **Firefox** har eget ikon.
+- **Safari** på desktop har ingen tidsvelger. Ikonet vises, men er kun dekorativt.
+- På mobil vil nettlesere, inkl. **Safari**, enten bruke systemets tidsvelger eller tilby en egen.
 
 <ApiDefinition />

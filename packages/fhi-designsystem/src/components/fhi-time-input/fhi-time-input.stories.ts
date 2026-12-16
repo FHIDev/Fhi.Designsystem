@@ -22,13 +22,13 @@ const meta: FhiStorybookMeta<FhiTimeInput> = {
       {
         name: 'change',
         description:
-          'Blir utløst når verdien av inputfeltet endres og brukeren har forlatt feltet.',
+          'Utløses når verdien av inputfeltet endres og brukeren har forlatt feltet.',
         valueLocation: ['event.target.value'],
       },
       {
         name: 'input',
         description:
-          'Blir utløst når verdien av inputfeltet endres. Dette eventet utløses ved hver endring, inkludert mens brukeren skriver.',
+          'Utløses når verdien av inputfeltet endres, ved hver endring, inkludert mens brukeren skriver.',
         valueLocation: ['event.target.value'],
       },
     ],
@@ -125,6 +125,7 @@ export const Disabled: Story = {
 export const Readonly: Story = {
   args: {
     label: 'Tidspunkt',
+    help-text: 'Hentet fra kalenderen',
     value: '19:29',
     readonly: true,
   },
