@@ -234,10 +234,11 @@ export class FhiDateInput extends LitElement {
         line-height: var(--fhi-typography-label-small-line-height);
         letter-spacing: var(--fhi-typography-label-small-letter-spacing);
         color: var(--fhi-color-neutral-text-default);
-        padding: 0 0 var(--fhi-spacing-050) 0;
+        padding-bottom: var(--fhi-spacing-050);
       }
-      label:has(+ p) {
-        margin: 0 0 0 0;
+
+      label:has(+ .help-text) {
+        padding-bottom: 0;
       }
 
       input[type='date'] {
