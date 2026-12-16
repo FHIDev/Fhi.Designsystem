@@ -117,7 +117,7 @@ export const Error: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Label',
+    label: 'Tidspunkt',
     disabled: true,
   },
 };
