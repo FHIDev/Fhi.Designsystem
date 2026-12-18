@@ -172,8 +172,9 @@ export class FhiCheckbox extends LitElement {
     }
 
     :host {
-      display: inline-grid;
+      display: grid;
       height: fit-content;
+      grid-template-columns: auto 1fr;
       color: var(--fhi-checkbox-color);
       max-width: calc(var(--fhi-spacing-800) * 4);
 

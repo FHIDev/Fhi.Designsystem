@@ -306,9 +306,9 @@ export class FhiRadio extends LitElement {
     }
 
     :host {
-      display: inline-grid;
+      display: grid;
       height: fit-content;
-      grid-template-columns: auto auto;
+      grid-template-columns: auto 1fr;
       color: var(--fhi-radio-color);
       padding-left: 0.125rem;
       max-width: calc(var(--fhi-spacing-800) * 4);
