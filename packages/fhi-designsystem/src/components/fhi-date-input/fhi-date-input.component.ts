@@ -226,7 +226,7 @@ export class FhiDateInput extends LitElement {
       flex-direction: column;
       font-family: var(--fhi-font-family-default);
       -webkit-font-smoothing: antialiased;
-      width: calc(var(--fhi-spacing-1000) * 2);
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
       label {
         font-weight: var(--fhi-typography-label-small-font-weight);
@@ -235,6 +235,7 @@ export class FhiDateInput extends LitElement {
         letter-spacing: var(--fhi-typography-label-small-letter-spacing);
         color: var(--fhi-color-neutral-text-default);
         padding: 0 0 var(--fhi-spacing-050) 0;
+        width: fit-content;
       }
       label:has(+ p) {
         margin: 0 0 0 0;
@@ -304,6 +305,7 @@ export class FhiDateInput extends LitElement {
       .input-container {
         height: var(--fhi-spacing-500);
         position: relative;
+        width: calc(var(--fhi-spacing-1000) * 2);
       }
       .date-icon {
         position: absolute;

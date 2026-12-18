@@ -218,7 +218,7 @@ export class FhiSelect extends LitElement {
       ${this.label
         ? html`
             <label for="select">
-              <fhi-label class="label" size="small">${this.label}</fhi-label>
+              <fhi-label size="small">${this.label}</fhi-label>
             </label>
           `
         : null}
@@ -261,28 +261,25 @@ export class FhiSelect extends LitElement {
       flex-direction: column;
       color: var(--fhi-color-neutral-text-default);
       -webkit-font-smoothing: antialiased;
+      max-width: calc(var(--fhi-spacing-800) * 4);
 
-      .label {
+      label {
         color: inherit;
-        width: fit-content;
         padding-bottom: var(--fhi-spacing-050);
+        width: fit-content;
       }
 
       label:has(+ .help-text) {
-        .label {
-          padding-bottom: 0;
-        }
+        padding-bottom: 0;
       }
 
       .help-text {
         color: var(--fhi-color-neutral-text-subtle);
-        width: fit-content;
         padding-bottom: var(--fhi-spacing-050);
       }
 
       .message {
         color: inherit;
-        width: fit-content;
         padding-top: var(--fhi-spacing-050);
       }
 
