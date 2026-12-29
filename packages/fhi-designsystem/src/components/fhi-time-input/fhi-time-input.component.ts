@@ -96,7 +96,7 @@ export class FhiTimeInput extends LitElement {
     this.requestUpdate('name', oldName);
   }
 
-  private _value: FhiTimeValue = '' as FhiTimeValue;
+  private _value: FhiTimeValue = '';
 
   /**
    * The default value of the input field, formatted as `HH:MM`.
@@ -111,12 +111,12 @@ export class FhiTimeInput extends LitElement {
    */
   @property({ type: String })
   get value(): FhiTimeValue {
-    return this._value;
+    return this._value as FhiTimeValue;
   }
 
   set value(newValue: FhiTimeValue) {
     const oldValue = this._value;
-    this._value = newValue;
+    this._value = newValue ?? '';
     this.requestUpdate('value', oldValue);
     this._internals.setFormValue(this._value ?? null);
   }

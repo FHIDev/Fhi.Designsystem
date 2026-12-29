@@ -10,9 +10,6 @@ import { ApiDefinition } from '../../../.storybook/blocks/api-definition.jsx';
 Time Input er et felt som lar brukere skrive et tidspunkt.
 Enkelte nettlesere tilbyr Time Picker, et vindu ment til å hjelpe brukeren å velge. 
 
-Time Input er basert på HTML-elementet `input` med typen `time`. Dette betyr at funksjonaliteten og utseendet kan variere mellom ulike nettlesere og operativsystemer.
-[Les mer om HTML sin `<input type="time">` her](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time).
-
 ## Passer til
 
 - Å velge spesifikke tidspunkt.
@@ -42,6 +39,9 @@ Gjør at feltet ikke kan endres, fokuseres eller automatisk inkluderes i FormDat
 <Canvas of={FhiTimeInputStories.Disabled} />
 
 ## Forskjeller mellom nettlesere
+
+Time Input er basert på HTML-elementet `input` med typen `time`. Dette betyr at funksjonaliteten og utseendet kan variere mellom ulike nettlesere og operativsystemer.
+[Les mer om HTML sin `<input type="time">` her](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time).
 
 - **Chrome, Edge og Firefox** har vindu med tidsvelger som åpnes ved å trykke på ikonet. Dette er også nås med tastatur og aktiveres med `Enter` eller `Mellomrom`.
 - **Firefox** har eget ikon.
